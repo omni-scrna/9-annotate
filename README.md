@@ -22,15 +22,22 @@ cd 9-annotate
 
 ### Usage
 
-Run the module:
+Arguments are parsed with [obkit](https://github.com/omnibenchmark/obkit)
+(`r-obkit`), omnibenchmark api 0.8.0. Run from the module root; inputs come from
+the ANNO stage schema (`src/common/schema/ANNO.json`), the output path from
+`--output annotations_tsv=PATH`, and `--reference` is required
+(`HumanPrimaryCellAtlasData` or `BlueprintEncodeData`).
 
 ```bash
-./run.R
+Rscript run.R \
+  --normalized_selected_h5 path/to/fe_scrapper_normalized_selected.h5 \
+  --reference HumanPrimaryCellAtlasData \
+  --output annotations_tsv=out/an_singler_annotations.tsv
 ```
 
 ### Output
 
-The output table contains the following columns:
+`annotations_tsv` contains the following columns:
 
 - `cell_id`: cell identifier.
 - `predicted_labels`: predicted cell label for each cell.
